@@ -15,6 +15,8 @@ Detta är en **hård Definition of Ready** för produkt-, test-, dokumentations-
 - **Inga hårdkodade miljövärden, trösklar eller policyförval.** Miljöberoende värden, anläggnings- och entitets-ID:n, säkerhets- och beslutströsklar och policyförval läses från uttrycklig, versionsstyrd och validerad konfiguration, inte från programkod, scripts eller ett dolt reservvärde. Referera till godkänd konfigurationskälla i runbooken; värden som inte får publiceras binds internt. Saknad eller ogiltig obligatorisk konfiguration stoppar åtgärden enligt gällande säkerhetspolicy. Syntetiska värden i testdata får inte återanvändas som driftförval.
 - **Felfri och fullständig QC.** Alla obligatoriska prov måste vara körda och godkända. Fel, överhoppade/avbrutna/ofullständiga prov eller saknade revisionsbundna bevis innebär stopp. Inga nya undantag, försämrade krav eller förtäckta genvägar för att få grönt. Oberoende QC gäller exakt kandidat-SHA och leveransartefakt; en reviderad kandidat ska granskas på nytt. Grön CI ersätter inte oberoende QC. Saknat PASS innebär ingen leverans eller stängning.
 
+- **Rätta även bekräftade fel utanför storyns omfång.** Ett sådant fel avfärdas inte som ovidkommande. Dokumentera det med bevis och länka vid behov en egen avgränsad rättning som genomgår normal QC. Ett fel i ett obligatoriskt prov blockerar storyns PASS även om felet fanns före ändringen eller ligger utanför storyn. Efter rättning körs hela den obligatoriska provsviten på exakt den nya leveranskandidaten; först därefter kan oberoende QC godkänna den. Hoppa inte över prov och dölj, mildra eller kringgå inte grinden.
+
 ## Runbookmall (kopiera till story eller länkad fil)
 
 | Fält | Fyll i före intag |
