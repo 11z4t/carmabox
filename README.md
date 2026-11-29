@@ -93,6 +93,7 @@ testsviten — `hass` mockas i varje testfixtur (`unittest.mock.MagicMock`).
 | [MANIFEST.md](MANIFEST.md) | Lagar, invarianter, arkitektur, parametrar |
 | [IMPLEMENTATION-PLAN.md](IMPLEMENTATION-PLAN.md) | Implementationsplan, milstolpar |
 | [docs/GRID-GUARD-DESIGN.md](docs/GRID-GUARD-DESIGN.md) | Grid Guard detaljdesign |
+| [Obligatoriska intagskrav för stories](governance/story-definition-of-ready.md) | Körbar runbook, QC-bevis och Definition of Done |
 
 ## License
 
