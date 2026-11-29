@@ -10,13 +10,18 @@ Detta är en **hård Definition of Ready** för produkt-, test-, dokumentations-
 - **Körbar Markdown-runbook:** checkas in eller länkas från storyn med revisionsbeständig länk. Exakt källa, mål, roll, version, förutsättningar, kommandon eller operatörssteg, förväntat resultat och bevisfil, stoppvillkor, återgång och kontrollerad återläsning. En felande kontroll stoppar följande steg.
 - **Oberoende QC och leverans:** namnge beviskedjan från källa → QC på samma kandidat → godkänd leveransväg → verifiering av vad som faktiskt levererades → stängning. För en ren design eller utredning verifieras beslut eller artefakt på dess riktiga plats; produktionsdeploy märks som ej tillämplig med motivering.
 
+## Hårda stopp för konfiguration och QC
+
+- **Inga hårdkodade miljövärden, trösklar eller policyförval.** Miljöberoende värden, anläggnings- och entitets-ID:n, säkerhets- och beslutströsklar och policyförval läses från uttrycklig, versionsstyrd och validerad konfiguration, inte från programkod, scripts eller ett dolt reservvärde. Referera till godkänd konfigurationskälla i runbooken; värden som inte får publiceras binds internt. Saknad eller ogiltig obligatorisk konfiguration stoppar åtgärden enligt gällande säkerhetspolicy. Syntetiska värden i testdata får inte återanvändas som driftförval.
+- **Felfri och fullständig QC.** Alla obligatoriska prov måste vara körda och godkända. Fel, överhoppade/avbrutna/ofullständiga prov eller saknade revisionsbundna bevis innebär stopp. Inga nya undantag, försämrade krav eller förtäckta genvägar för att få grönt. Oberoende QC gäller exakt kandidat-SHA och leveransartefakt; en reviderad kandidat ska granskas på nytt. Grön CI ersätter inte oberoende QC. Saknat PASS innebär ingen leverans eller stängning.
+
 ## Runbookmall (kopiera till story eller länkad fil)
 
 | Fält | Fyll i före intag |
 | --- | --- |
-| Källa och kandidat | Auktoritativt repo, branche och bas-SHA; exakt kandidat-SHA och artefaktdigest registreras vid handoff. |
+| Källa och kandidat | Auktoritativt repo, gren och bas-SHA; exakt kandidat-SHA och artefaktdigest registreras vid handoff. |
 | Mål och roll | Exakt avgränsat testmål, miljöklass (syntetisk, simulerad, skugga eller drift), tillåten roll samt versionslåsta verktyg. Skyddade värden binds i godkänd intern dokumentation. |
-| Utgångsläge | Verifiera mål, att data är tillåtna och vilka beroenden/invarianter som gäller. Ange vilken observation som stoppar. |
+| Utgångsläge | Verifiera källa och validering för konfiguration, mål, att data är tillåtna och vilka beroenden/invarianter som gäller. Ange vilken observation som stoppar. |
 | Steg 01…n | Varje rad: **var/roll → exakt kommando eller handgrepp → kontroll/returkod → bevisplats → vid fel**. Skriv platsspecifika värden endast där de får lagras, inte i öppen kod eller PR. |
 | AC → prov | Identifiera normalfall, bortfall/orimligt eller för gammalt mätvärde och övriga relevanta fel. För varje prov: förväntat och observerat resultat, version, tid och sanerat bevis. |
 | Återgång | Namnge tidigare revision/artefakt, hur återgång verifieras, vad som endast driftrollen får göra och vad som händer om återgång misslyckas. Vid rent läsande/designsteg: inga bestående ändringar, artefakt kan återtas utan driftpåverkan. |
